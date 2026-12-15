@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { CLASSES, TOPICS, SITE_METADATA } from "@/lib/constants";
+import { CLASSES, TOPICS, SITE_METADATA, SAT_GENIUS_CONFIG } from "@/lib/constants";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_METADATA.siteUrl;
@@ -11,6 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}${SAT_GENIUS_CONFIG.landingPath}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/blog`,

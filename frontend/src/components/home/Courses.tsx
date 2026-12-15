@@ -1,5 +1,6 @@
-import { BookOpen, GraduationCap, Compass, ArrowRight } from "lucide-react";
+import { BookOpen, GraduationCap, Compass, ArrowRight, Sparkles, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { SAT_GENIUS_CONFIG } from "@/lib/constants";
 
 export default function Courses() {
   const courses = [
@@ -115,6 +116,36 @@ export default function Courses() {
               </div>
             );
           })}
+        </div>
+
+        {/* Ecosystem Cross-Link to SAT Genius */}
+        <div className="max-w-5xl mx-auto mt-10 rounded-3xl bg-[#FFFFFF] border border-slate-200 p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0e7490]">
+              <Sparkles className="h-3.5 w-3.5 text-[#d97706]" />
+              Dedicated Digital SAT Product
+            </span>
+            <p className="text-sm sm:text-base font-bold text-[#111827]">
+              Preparing for the Digital SAT? Try {SAT_GENIUS_CONFIG.name} by Mathematics Geeks.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href={SAT_GENIUS_CONFIG.landingPath}
+              className="px-4 py-2 rounded-xl text-xs font-bold text-[#111827] bg-[#F9FAFB] border border-slate-300 hover:border-[#0891b2] transition-colors"
+            >
+              Product Overview
+            </Link>
+            <a
+              href={SAT_GENIUS_CONFIG.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold text-[#FFFFFF] bg-[#0e7490] hover:bg-[#0c637b] transition-colors"
+            >
+              <span>Open SAT Genius</span>
+              <ArrowUpRight className="ml-1 h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

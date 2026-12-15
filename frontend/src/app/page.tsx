@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header";
 import Hero from "@/components/home/Hero";
+import SatGeniusSpotlight from "@/components/home/SatGeniusSpotlight";
 
 import VedicMathGame from "@/components/home/VedicMathGame";
 import LearningPath from "@/components/home/LearningPath";
@@ -14,17 +15,62 @@ import ContactForm from "@/components/home/ContactForm";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import ExitIntentModal from "@/components/home/ExitIntentModal";
+import { SITE_METADATA, SAT_GENIUS_CONFIG } from "@/lib/constants";
 
 export default function Home() {
+  const ecosystemSchema = {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: SITE_METADATA.siteName,
+    url: SITE_METADATA.siteUrl,
+    description: SITE_METADATA.description,
+    email: SITE_METADATA.email,
+    telephone: SITE_METADATA.phone,
+    founder: {
+      "@type": "Person",
+      name: SITE_METADATA.teacher,
+    },
+    makesOffer: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "SoftwareApplication",
+          name: SAT_GENIUS_CONFIG.name,
+          applicationCategory: "EducationalApplication",
+          operatingSystem: "Web",
+          description:
+            "Dedicated Digital SAT preparation and learning platform by Mathematics Geeks featuring Math and Reading & Writing practice, diagnostic error logs, and full-length mock tests.",
+          url: SAT_GENIUS_CONFIG.url,
+          sameAs: `${SITE_METADATA.siteUrl}${SAT_GENIUS_CONFIG.landingPath}`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Course",
+          name: "Vedic Math & Board Exam Coaching (Classes 6-12)",
+          description:
+            "Personalized online and offline mathematics coaching for CBSE, ICSE, IB, GCSE, and Oxford curricula.",
+          url: `${SITE_METADATA.siteUrl}/#courses`,
+        },
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ecosystemSchema) }}
+      />
       <Header />
       
       <main className="flex-grow">
         {/* Hero Section */}
         <Hero />
-        
 
+        {/* Flagship Digital Product: SAT Genius Spotlight */}
+        <SatGeniusSpotlight />
         
         {/* Interactive Vedic Math Game (Lead Magnet) */}
         <VedicMathGame />

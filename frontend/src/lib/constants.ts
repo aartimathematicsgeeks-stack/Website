@@ -11,6 +11,18 @@ export const SITE_METADATA = {
   siteUrl: "https://mathematicsgeek.com",
 };
 
+export const SAT_GENIUS_CONFIG = {
+  name: "SAT Genius",
+  tagline: "Your Smarter Path to SAT Excellence.",
+  parentBrand: "Mathematics Geeks",
+  byline: "By Mathematics Geeks",
+  url: "https://sat.mathematicsgeek.com",
+  landingPath: "/sat-genius",
+  assessmentUrl: "https://sat.mathematicsgeek.com/free-assessment",
+  registerUrl: "https://sat.mathematicsgeek.com/register",
+  loginUrl: "https://sat.mathematicsgeek.com/login",
+};
+
 export const CLASSES = [
   { id: "class-6", name: "Class 6", num: 6 },
   { id: "class-7", name: "Class 7", num: 7 },

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { GraduationCap, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
-import { SITE_METADATA } from "@/lib/constants";
+import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { SITE_METADATA, SAT_GENIUS_CONFIG } from "@/lib/constants";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -44,18 +44,37 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Programs */}
+          {/* Products & Programs */}
           <div>
             <h3 className="text-sm font-semibold text-white tracking-wider uppercase mb-4 text-cyan">
-              Programs
+              Products &amp; Programs
             </h3>
             <ul className="space-y-3">
+              <li>
+                <a
+                  href={SAT_GENIUS_CONFIG.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-semibold text-[#0e7490] hover:text-[#d97706] transition-colors flex items-center group"
+                >
+                  SAT Genius Platform
+                  <ArrowUpRight className="h-3.5 w-3.5 ml-1" />
+                </a>
+              </li>
+              <li>
+                <Link
+                  href={SAT_GENIUS_CONFIG.landingPath}
+                  className="text-sm text-gray-400 hover:text-white transition-colors flex items-center group"
+                >
+                  SAT Genius Overview
+                  <ArrowUpRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              </li>
               {[
                 { name: "Vedic Math Mastery", href: "/#courses" },
                 { name: "CBSE Prep (Class 6-12)", href: "/#courses" },
                 { name: "ICSE / ISC Support", href: "/#courses" },
                 { name: "IB Mathematics Prep", href: "/#courses" },
-                { name: "Olympiad Foundation", href: "/#courses" },
               ].map((item) => (
                 <li key={item.name}>
                   <Link
