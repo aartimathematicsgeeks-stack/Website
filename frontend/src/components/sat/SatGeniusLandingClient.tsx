@@ -60,7 +60,7 @@ const CORE_CAPABILITIES = [
   {
     icon: ShieldCheck,
     title: "Parent & Mentor Alignment",
-    desc: "Clean, ad-free learning environment where parents and Mathematics Geeks mentors can pinpoint exactly where points are leaking.",
+    desc: "Clean, ad-free learning environment where parents and Mathematics Geek mentors can pinpoint exactly where points are leaking.",
     accent: "gold",
   },
 ];
@@ -90,8 +90,8 @@ const WORKFLOW_STEPS = [
 
 const SAT_FAQS = [
   {
-    q: "How is SAT Genius connected to Mathematics Geeks?",
-    a: "SAT Genius is the dedicated Digital SAT preparation product built by Mathematics Geeks. While Mathematics Geeks provides live 1-on-1 and small-group math coaching for Classes 6–12, SAT Genius powers structured, self-paced and mentor-guided Digital SAT practice at sat.mathematicsgeek.com.",
+    q: "How is SAT Genius connected to Mathematics Geek?",
+    a: "SAT Genius is the dedicated Digital SAT preparation product built by Mathematics Geek. While Mathematics Geek provides live 1-on-1 and small-group math coaching for Classes 6–12, SAT Genius powers structured, self-paced and mentor-guided Digital SAT practice at sat.mathematicsgeek.com.",
   },
   {
     q: "Does SAT Genius cover both Math and Reading & Writing?",
@@ -103,7 +103,7 @@ const SAT_FAQS = [
   },
   {
     q: "Can students combine SAT Genius with live coaching from Aarti Ma'am?",
-    a: "Absolutely. Many students pair the SAT Genius platform with live strategy and speed-math coaching sessions from Mathematics Geeks to accelerate their Math score.",
+    a: "Absolutely. Many students pair the SAT Genius platform with live strategy and speed-math coaching sessions from Mathematics Geek to accelerate their Math score.",
   },
 ];
 
@@ -130,7 +130,7 @@ export default function SatGeniusLandingClient() {
             className="flex items-center gap-2 text-xs font-semibold text-[#4b5563] mb-8"
           >
             <Link href="/" className="hover:text-[#0e7490] transition-colors">
-              Mathematics Geeks
+              Mathematics Geek
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
             <Link
@@ -156,7 +156,7 @@ export default function SatGeniusLandingClient() {
 
               <p className="text-base sm:text-lg text-[#374151] leading-relaxed max-w-2xl">
                 SAT Genius is the flagship Digital SAT learning platform by{" "}
-                <strong className="text-[#111827]">Mathematics Geeks</strong>.
+                <strong className="text-[#111827]">Mathematics Geek</strong>.
                 Built around diagnostic error tracking, spaced retesting, and
                 structured Math and Reading &amp; Writing mastery, it helps
                 students turn every wrong answer into permanent points.
@@ -417,7 +417,7 @@ export default function SatGeniusLandingClient() {
                   <p className="text-sm text-[#374151] leading-relaxed">
                     Practice authentic Digital SAT question types across all 4
                     timed modules, paired with step-by-step explanations and
-                    speed-calculation habits pioneered by Mathematics Geeks.
+                    speed-calculation habits pioneered by Mathematics Geek.
                   </p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -506,7 +506,7 @@ export default function SatGeniusLandingClient() {
               How Your SAT Journey Works
             </h2>
             <p className="text-base text-[#374151]">
-              Powered by the Mathematics Geeks{" "}
+              Powered by the Mathematics Geek{" "}
               <span className="font-semibold text-[#0e7490]">
                 G.R.A.F. Methodology
               </span>{" "}
@@ -539,7 +539,7 @@ export default function SatGeniusLandingClient() {
             <div className="space-y-3 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#b45309]">
                 <Compass className="h-4 w-4" />
-                <span>Part of the Mathematics Geeks Ecosystem</span>
+                <span>Part of the Mathematics Geek Ecosystem</span>
               </div>
               <h3 className="text-2xl font-extrabold text-[#111827]">
                 Pair SAT Genius with Live 1-on-1 Math Mentorship
@@ -610,7 +610,7 @@ export default function SatGeniusLandingClient() {
             </h2>
             <p className="text-sm sm:text-base text-white/90 max-w-2xl mx-auto mb-7">
               Start with a free Quick Assessment on SAT Genius and get a
-              structured, data-driven study plan built by Mathematics Geeks.
+              structured, data-driven study plan built by Mathematics Geek.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <a

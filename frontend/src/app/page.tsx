@@ -39,7 +39,7 @@ export default function Home() {
           applicationCategory: "EducationalApplication",
           operatingSystem: "Web",
           description:
-            "Dedicated Digital SAT preparation and learning platform by Mathematics Geeks featuring Math and Reading & Writing practice, diagnostic error logs, and full-length mock tests.",
+            "Dedicated Digital SAT preparation and learning platform by Mathematics Geek featuring Math and Reading & Writing practice, diagnostic error logs, and full-length mock tests.",
           url: SAT_GENIUS_CONFIG.url,
           sameAs: `${SITE_METADATA.siteUrl}${SAT_GENIUS_CONFIG.landingPath}`,
         },

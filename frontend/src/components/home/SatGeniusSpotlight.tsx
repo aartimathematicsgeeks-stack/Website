@@ -94,7 +94,7 @@ export default function SatGeniusSpotlight() {
             <p className="text-base sm:text-lg text-[#374151] leading-relaxed">
               Built by{" "}
               <span className="font-semibold text-[#0e7490]">
-                Mathematics Geeks
+                Mathematics Geek
               </span>
               , SAT Genius transforms Digital SAT prep into a focused, data-driven
               journey. Instead of blindly drilling random questions, students

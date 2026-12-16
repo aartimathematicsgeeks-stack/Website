@@ -126,7 +126,7 @@ export default function Courses() {
               Dedicated Digital SAT Product
             </span>
             <p className="text-sm sm:text-base font-bold text-[#111827]">
-              Preparing for the Digital SAT? Try {SAT_GENIUS_CONFIG.name} by Mathematics Geeks.
+              Preparing for the Digital SAT? Try {SAT_GENIUS_CONFIG.name} by Mathematics Geek.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">

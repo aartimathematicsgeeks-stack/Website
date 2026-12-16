@@ -102,13 +102,13 @@ export default function Header() {
             <div className="relative flex items-center justify-center bg-[#ffffff] p-1 rounded-full shadow-sm border border-cyan/10">
               <img
                 src="/logo.png"
-                alt="Mathematics Geeks Logo"
+                alt="Mathematics Geek Logo"
                 className="h-9 w-9 sm:h-10 sm:w-10 object-contain transition-transform group-hover:scale-105"
               />
             </div>
             <div>
               <span className="font-bold text-base sm:text-lg tracking-tight bg-gradient-to-r from-[#0f172a] via-[#0891b2] to-[#d97706] bg-clip-text text-transparent whitespace-nowrap">
-                Mathematics Geeks
+                Mathematics Geek
               </span>
               <span className="block text-[10px] text-gold font-semibold uppercase tracking-widest whitespace-nowrap">
                 Merit Score Expert

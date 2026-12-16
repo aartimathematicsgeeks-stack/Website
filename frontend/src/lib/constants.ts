@@ -1,8 +1,8 @@
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
 
 export const SITE_METADATA = {
-  title: "Mathematics Geeks | Merit Score Expert & Vedic Math Coaching",
-  siteName: "Mathematics Geeks",
+  title: "Mathematics Geek | Merit Score Expert & Vedic Math Coaching",
+  siteName: "Mathematics Geek",
   description: "Expert math coaching for Classes 6-12 (CBSE, ICSE, IB, GCSE, Oxford). Master speed math, Vedic Math tricks, and score 95%+ in board exams with Aarti Agarwal.",
   phone: "+919639351708",
   whatsapp: "919639351708",
@@ -14,8 +14,8 @@ export const SITE_METADATA = {
 export const SAT_GENIUS_CONFIG = {
   name: "SAT Genius",
   tagline: "Your Smarter Path to SAT Excellence.",
-  parentBrand: "Mathematics Geeks",
-  byline: "By Mathematics Geeks",
+  parentBrand: "Mathematics Geek",
+  byline: "By Mathematics Geek",
   url: "https://sat.mathematicsgeek.com",
   landingPath: "/sat-genius",
   assessmentUrl: "https://sat.mathematicsgeek.com/free-assessment",

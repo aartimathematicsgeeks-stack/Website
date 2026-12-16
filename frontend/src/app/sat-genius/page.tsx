@@ -10,10 +10,10 @@ const PAGE_URL = `${SITE_METADATA.siteUrl}${SAT_GENIUS_CONFIG.landingPath}`;
 export const metadata: Metadata = {
   title: `SAT Genius | Digital SAT Preparation Product Overview | ${SITE_METADATA.siteName}`,
   description:
-    "Explore SAT Genius by Mathematics Geeks — your personal Digital SAT preparation companion featuring structured Math and Reading & Writing practice, Mistake Detective diagnostics, and full-length score tracking.",
+    "Explore SAT Genius by Mathematics Geek — your personal Digital SAT preparation companion featuring structured Math and Reading & Writing practice, Mistake Detective diagnostics, and full-length score tracking.",
   keywords: [
     "SAT Genius",
-    "SAT Genius by Mathematics Geeks",
+    "SAT Genius by Mathematics Geek",
     "Digital SAT preparation",
     "SAT math practice",
     "SAT reading and writing practice",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `SAT Genius — ${SAT_GENIUS_CONFIG.tagline}`,
     description:
-      "Meet SAT Genius by Mathematics Geeks. Structured Digital SAT preparation with diagnostic error tracking, spaced retests, and 400-1600 score analytics.",
+      "Meet SAT Genius by Mathematics Geek. Structured Digital SAT preparation with diagnostic error tracking, spaced retests, and 400-1600 score analytics.",
     url: PAGE_URL,
     siteName: SITE_METADATA.siteName,
     type: "website",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         url: `${SITE_METADATA.siteUrl}/logo.png`,
         width: 800,
         height: 600,
-        alt: "SAT Genius by Mathematics Geeks",
+        alt: "SAT Genius by Mathematics Geek",
       },
     ],
   },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `SAT Genius | ${SITE_METADATA.siteName}`,
     description:
-      "Your Smarter Path to SAT Excellence. Explore Digital SAT prep by Mathematics Geeks.",
+      "Your Smarter Path to SAT Excellence. Explore Digital SAT prep by Mathematics Geek.",
   },
   alternates: {
     canonical: PAGE_URL,
@@ -55,7 +55,7 @@ export default function SatGeniusPage() {
     applicationCategory: "EducationalApplication",
     operatingSystem: "Web",
     description:
-      "Digital SAT preparation and learning platform by Mathematics Geeks offering structured Math and Reading & Writing practice, timed mock exams, mistake diagnosis, and score tracking.",
+      "Digital SAT preparation and learning platform by Mathematics Geek offering structured Math and Reading & Writing practice, timed mock exams, mistake diagnosis, and score tracking.",
     url: SAT_GENIUS_CONFIG.url,
     mainEntityOfPage: PAGE_URL,
     publisher: {

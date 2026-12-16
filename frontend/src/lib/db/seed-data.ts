@@ -223,7 +223,7 @@ The universal multiplication formula applicable to all numbers.
 
 ## Start Your Speed Math Journey
 
-At **Mathematics Geeks**, students from Class 6 to 12 learn these methods step-by-step through our proprietary **G.R.A.F Framework** (Goal-setting, Rapid diagnostic, Adaptive mastery, Fast-track revision). Book a free diagnostic demo session today!`,
+At **Mathematics Geek**, students from Class 6 to 12 learn these methods step-by-step through our proprietary **G.R.A.F Framework** (Goal-setting, Rapid diagnostic, Adaptive mastery, Fast-track revision). Book a free diagnostic demo session today!`,
   },
   {
     id: "blog-2",
@@ -266,7 +266,7 @@ Focus heavily on chapters carrying maximum weightage:
 - Simulate exam hall conditions with 3-hour mock papers.
 - Presentation matters: Draw neat pencil figures, write clear steps, and box final answers with units.
 
-Join Mathematics Geeks to get personalized one-on-one mentorship and weekly diagnostic tests!`,
+Join Mathematics Geek to get personalized one-on-one mentorship and weekly diagnostic tests!`,
   },
   {
     id: "blog-3",
@@ -300,7 +300,7 @@ Math anxiety is a very real cognitive roadblock. When students face a daunting m
 3. **Daily Low-Stakes Practice:** 15 minutes of gamified speed math builds automaticity and demystifies numbers.
 4. **Keep an Error Journal:** Record silly mistakes and classify them (conceptual vs calculation vs reading error).
 
-At **Mathematics Geeks**, we foster an encouraging, judgment-free learning space where every student develops a love for numbers.`,
+At **Mathematics Geek**, we foster an encouraging, judgment-free learning space where every student develops a love for numbers.`,
   },
 ];
 
