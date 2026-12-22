@@ -1,103 +1,83 @@
 # Mathematics Geek — Merit Score Expert Platform
 
-> Expert math coaching platform for Classes 6-12 (CBSE, ICSE, IB, GCSE, Oxford) by **Aarti Agarwal**. Features Vedic Math mastery, speed calculation games, AI question generation, and WhatsApp bot integration.
+> Expert math coaching platform for Classes 6–12 (CBSE, ICSE, IB, GCSE, Oxford) by **Aarti Agarwal**. Features Vedic Math, speed-math games, algorithmic question generation, a student profile area, the SAT Genius landing page and an admin dashboard.
 
-## 🚀 Quick Start
+The whole site is a single **Next.js** app in `frontend/`: pages and API routes live together and deploy to **Vercel**, with data in **PostgreSQL**.
 
-### Prerequisites
+## Quick start
 
-- **Node.js** 18+ and npm
-- **Python** 3.9+
-- **MongoDB** 6.0+ (or [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) free tier)
-- **Docker** (optional, for containerized setup)
+Prerequisites: **Node.js 20+** and npm. PostgreSQL is optional for local work.
 
-### Option 1: Docker (Recommended)
-
-```bash
-# Clone and start all services
-docker compose up -d
-
-# Seed the database
-docker exec math_geek_api python -m database.seed
-
-# Open http://localhost:3000
-```
-
-### Option 2: Manual Setup
-
-**Backend:**
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env      # Edit with your values
-uvicorn app.main:app --reload --port 8000
-```
-
-**Frontend:**
 ```bash
 cd frontend
 npm install
-cp .env.local.example .env.local  # Edit with your API URL
-npm run dev
+cp .env.example .env.local   # then fill in your values
+npm run dev                  # http://localhost:3000
 ```
 
-**Database:**
+Without `DATABASE_URL`, the app runs on an in-memory store pre-seeded with blog posts, testimonials and game templates (data resets on restart).
+
+To create the tables and seed data in a real database:
+
 ```bash
-# Seed initial data
-cd database
-python seed.py
-
-# Create indexes
-mongosh < indexes.js
+cd frontend
+npm run db:init
 ```
 
-## 📂 Project Structure
+## Scripts (run in `frontend/`)
+
+| Command | What it does |
+|---------|--------------|
+| `npm run dev` | Local dev server |
+| `npm run build` | Lints, then builds for production. Fails on any ESLint or TypeScript error |
+| `npm run start` | Serves the production build |
+| `npm run lint` | ESLint over the whole app |
+| `npm run typecheck` | TypeScript check without building |
+| `npm run db:init` | Creates tables and seed data in PostgreSQL |
+
+## Project structure
 
 ```
-Mathematics Geek/
-├── frontend/         # Next.js 16 (App Router) — UI & SEO pages
-├── backend/          # FastAPI (Python) — API & business logic
-├── database/         # Schema docs, seed scripts, index definitions
-├── docs/             # API docs, deployment guide, architecture
-├── docker-compose.yml
-└── .env.example
+Website/
+├── frontend/
+│   ├── src/app/          # Pages (App Router) and API routes (src/app/api)
+│   ├── src/components/   # UI components (home, layout, games, profile, sat)
+│   ├── src/lib/          # DB access, auth, question generator, gamification
+│   ├── public/           # Images, robots.txt
+│   └── scripts/init-db.mjs
+└── docs/                 # Architecture, API, deployment, design reports, notes
 ```
 
-## ✨ Features
+## Environment variables
 
-| Feature | Status | Description |
-|---------|--------|-------------|
-| 🏠 **Homepage** | ✅ | Hero, About, Courses, Testimonials, Contact, FAQ |
-| 📝 **Blog** | ✅ | SSG blog with categories, tags, search, related posts |
-| 🎮 **Games Hub** | ✅ | Speed math games with timer, XP, streaks, leaderboard |
-| 🤖 **AI Questions** | ✅ | Algorithmic math question generator (12 topics, 5 levels) |
-| 📱 **WhatsApp Bot** | ✅ | Webhook integration for lead capture & math challenges |
-| 🔐 **Admin Panel** | ✅ | JWT-protected dashboard for managing content |
-| 🔍 **SEO Pages** | ✅ | 22+ programmatic pages (Vedic Math, Tricks, Topics) |
-| 📊 **Sitemap** | ✅ | Dynamic XML sitemap + robots.txt |
-| 🐳 **Docker** | ✅ | Full docker-compose stack |
+Set these in `frontend/.env.local` locally and in Vercel's project settings in production. See `frontend/.env.example`.
 
-## 🌐 Tech Stack
+| Variable | Purpose |
+|----------|---------|
+| `DATABASE_URL` | PostgreSQL connection string (`POSTGRES_URL` also works) |
+| `JWT_SECRET_KEY` | Secret used to sign login tokens. **Required in production**: without it, logins are refused |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_EMAIL` | The default admin account. In production it is created only when `ADMIN_PASSWORD` is set; locally it falls back to `admin123` |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 ID (optional) |
 
-- **Frontend**: Next.js 16, React 19, Tailwind CSS 4, Lucide Icons
-- **Backend**: Python FastAPI, Motor (async MongoDB), Pydantic
-- **Database**: MongoDB 6.0
-- **Auth**: JWT (HS256) with bcrypt password hashing
-- **Deployment**: Vercel (frontend) + Railway/Render (backend) + MongoDB Atlas
+## Tech stack
 
-## 📖 Documentation
+- **Next.js 16** (App Router), **React 19**, **Tailwind CSS 4**, Lucide icons
+- **PostgreSQL** via `pg`
+- **Auth**: JWT (`jsonwebtoken`) with `bcryptjs` password hashing
+- **Hosting**: Vercel, root directory `frontend`
 
-- [API Reference](docs/API.md)
-- [Architecture Overview](docs/ARCHITECTURE.md)
-- [Deployment Guide](docs/DEPLOYMENT.md)
-- [Database Schema](database/schema.md)
+## Documentation
 
-## 🤝 Contact
+- [Architecture](docs/ARCHITECTURE.md)
+- [API reference](docs/API.md)
+- [Deployment guide](docs/DEPLOYMENT.md)
 
-**Aarti Agarwal** — Mathematics Geek  
-📞 +91 9639351708  
-📧 aarti0301@gmail.com  
+## History
+
+The site started as a Next.js frontend with a separate Python FastAPI backend and MongoDB. That backend was replaced by Next.js API routes and PostgreSQL in November 2026 and removed from the repository in December 2026. The old code, including the WhatsApp bot (`backend/app/services/whatsapp_bot.py`), is still in git history at commit `195177c`.
+
+## Contact
+
+**Aarti Agarwal** — Mathematics Geek
 🌐 [mathematicsgeek.com](https://mathematicsgeek.com)
-# mail-website

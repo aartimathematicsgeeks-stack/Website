@@ -53,10 +53,16 @@ function getPool(): Pool | null {
 export async function initDatabase(): Promise<void> {
   if (dbInitialized) return;
 
-  const adminPasswordHash = await hashPassword(
-    process.env.ADMIN_PASSWORD || "admin123"
-  );
-  const defaultAdmin: DbUser = {
+  // The "admin123" default is for local development only. In production the
+  // default admin account is created only when ADMIN_PASSWORD is set.
+  const adminPassword =
+    process.env.ADMIN_PASSWORD ||
+    (process.env.NODE_ENV === "production" ? null : "admin123");
+  if (!adminPassword) {
+    console.warn("ADMIN_PASSWORD is not set: the default admin account will not be created.");
+  }
+  const adminPasswordHash = adminPassword ? await hashPassword(adminPassword) : null;
+  const defaultAdmin: DbUser | null = adminPasswordHash ? {
     id: "admin-default-id",
     name: "Aarti Agarwal (Admin)",
     email: process.env.ADMIN_EMAIL || "admin@mathematicsgeek.com",
@@ -68,12 +74,12 @@ export async function initDatabase(): Promise<void> {
     hashed_password: adminPasswordHash,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
-  };
+  } : null;
 
   const p = getPool();
   if (!p) {
     // Initialize in-memory store with default admin
-    if (!memoryStore.users.some((u) => u.role === "admin")) {
+    if (defaultAdmin && !memoryStore.users.some((u) => u.role === "admin")) {
       memoryStore.users.push(defaultAdmin);
     }
     dbInitialized = true;
@@ -205,7 +211,7 @@ export async function initDatabase(): Promise<void> {
       const adminRes = await client.query(
         "SELECT id FROM users WHERE role = 'admin' LIMIT 1"
       );
-      if (adminRes.rowCount === 0) {
+      if (defaultAdmin && adminRes.rowCount === 0) {
         await client.query(
           `INSERT INTO users (id, name, email, phone, role, status, hashed_password)
            VALUES ($1, $2, $3, $4, $5, $6, $7)`,
@@ -305,7 +311,7 @@ export async function initDatabase(): Promise<void> {
     }
   } catch (err) {
     console.warn("Postgres connection failed, falling back to memory store:", err);
-    if (!memoryStore.users.some((u) => u.role === "admin")) {
+    if (defaultAdmin && !memoryStore.users.some((u) => u.role === "admin")) {
       memoryStore.users.push(defaultAdmin);
     }
     dbInitialized = true;

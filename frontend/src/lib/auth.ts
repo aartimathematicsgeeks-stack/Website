@@ -2,7 +2,19 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import { NextRequest } from "next/server";
 
-const JWT_SECRET = process.env.JWT_SECRET_KEY || "development_secret_key_math_geek_production_fallback_2026";
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
+
+// Local development only. In production JWT_SECRET_KEY must be set, or logins are refused.
+const DEV_JWT_SECRET = "local-development-only-secret";
+
+function getJwtSecret(): string {
+  const secret = process.env.JWT_SECRET_KEY;
+  if (secret) return secret;
+  if (IS_PRODUCTION) {
+    throw new Error("JWT_SECRET_KEY is not set. Add it to the environment variables.");
+  }
+  return DEV_JWT_SECRET;
+}
 const JWT_EXPIRES_IN = "24h";
 
 export interface TokenPayload {
@@ -21,12 +33,12 @@ export function verifyPassword(plain: string, hashed: string): Promise<boolean> 
 }
 
 export function signJwt(payload: TokenPayload): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+  return jwt.sign(payload, getJwtSecret(), { expiresIn: JWT_EXPIRES_IN });
 }
 
 export function verifyJwt(token: string): TokenPayload | null {
   try {
-    return jwt.verify(token, JWT_SECRET) as TokenPayload;
+    return jwt.verify(token, getJwtSecret()) as TokenPayload;
   } catch {
     return null;
   }

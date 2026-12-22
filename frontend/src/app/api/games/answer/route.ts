@@ -39,8 +39,8 @@ export async function POST(req: NextRequest) {
 
     const isCorrect = String(answer).trim().toLowerCase() === String(question.correct_answer).trim().toLowerCase();
 
-    let streak = isCorrect ? session.streak + 1 : 0;
-    let bestStreak = Math.max(session.best_streak, streak);
+    const streak = isCorrect ? session.streak + 1 : 0;
+    const bestStreak = Math.max(session.best_streak, streak);
     let xpEarned = 0;
 
     if (isCorrect) {

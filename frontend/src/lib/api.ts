@@ -95,7 +95,9 @@ export const api = {
   },
 
   fetchInquiryStats: async () => {
-    return request<any>("/api/demo-inquiries/stats");
+    return request<any>("/api/demo-inquiries/stats", {
+      headers: getAuthHeaders(),
+    });
   },
 
   // Testimonials
@@ -114,7 +116,9 @@ export const api = {
   },
 
   fetchTestimonials: async (approvedOnly: boolean = true) => {
-    return request<any[]>(`/api/testimonials?approved_only=${approvedOnly}`);
+    return request<any[]>(`/api/testimonials?approved_only=${approvedOnly}`, {
+      headers: getAuthHeaders(),
+    });
   },
 
   approveTestimonial: async (id: string, approved: boolean) => {

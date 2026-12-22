@@ -1,152 +1,81 @@
-# Mathematics Geek API Documentation
+# API reference — Mathematics Geek
 
-Backend APIs for **mathematicsgeek.com** are built using **FastAPI** (Python).
+All endpoints are Next.js route handlers under `frontend/src/app/api/`, served from the same domain as the site (for example `https://mathematicsgeek.com/api/...`).
 
-* **Base URL**: `http://localhost:8000` (or production URL)
-* **Interactive Docs**: `/docs` (Swagger UI) or `/redoc` (ReDoc)
+**Auth:** protected endpoints expect `Authorization: Bearer <token>`. Get a token from one of the login endpoints. "Admin" means the token's role must be `admin`; "Signed in" means any valid token.
 
----
+## Auth
 
-## Authentication
+| Method | Path | Access | Purpose |
+|--------|------|--------|---------|
+| POST | `/api/auth/login` | Public | Admin login, returns a token |
+| POST | `/api/auth/student/login` | Public | Student login, returns a token |
 
-All admin/moderator endpoints require a JWT bearer token.
+## Users
 
-### 1. Admin Login
-* **Endpoint**: `POST /api/auth/login`
-* **Access**: Public
-* **Request Body**:
-  ```json
-  {
-    "username": "admin",
-    "password": "your-password"
-  }
-  ```
-* **Response**:
-  ```json
-  {
-    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "token_type": "bearer"
-  }
-  ```
+| Method | Path | Access | Purpose |
+|--------|------|--------|---------|
+| GET | `/api/users` | Admin | List users |
+| POST | `/api/users` | Admin | Create a user |
+| PUT | `/api/users/[id]` | Admin | Update a user |
+| GET | `/api/users/me` | Signed in | Current user's profile |
 
----
+## Leads and inquiries
 
-## Leads & Inquiries
-
-### 1. Submit Demo Class Inquiry
-* **Endpoint**: `POST /api/demo-inquiry`
-* **Access**: Public
-* **Request Body**:
-  ```json
-  {
-    "name": "Rohan Malhotra",
-    "phone": "+919876543210",
-    "email": "rohan@gmail.com",
-    "city": "Delhi",
-    "state": "Delhi",
-    "country": "India",
-    "studentClass": "Class 10",
-    "board": "ICSE",
-    "preferredMode": "Online Live Sessions",
-    "message": "Need help with board exam preps."
-  }
-  ```
-* **Response**:
-  ```json
-  {
-    "id": "76e3381a-6d60-4411-a83d-6ff84bf72957",
-    "name": "Rohan Malhotra",
-    "phone": "+919876543210",
-    "email": "rohan@gmail.com",
-    ...
-  }
-  ```
-
-### 2. Get All Inquiries
-* **Endpoint**: `GET /api/demo-inquiries`
-* **Access**: Admin (Requires Bearer Token)
-
-### 3. Update Inquiry Status
-* **Endpoint**: `PUT /api/admin/inquiry/{inquiry_id}/status`
-* **Access**: Admin (Requires Bearer Token)
-* **Request Body**:
-  ```json
-  {
-    "status": "contacted"
-  }
-  ```
-
-### 4. Delete Inquiry
-* **Endpoint**: `DELETE /api/admin/inquiry/{inquiry_id}`
-* **Access**: Admin (Requires Bearer Token)
-
----
+| Method | Path | Access | Purpose |
+|--------|------|--------|---------|
+| POST | `/api/demo-inquiry` | Public | Submit a demo class inquiry |
+| GET | `/api/demo-inquiries` | Admin | List inquiries |
+| GET | `/api/demo-inquiries/stats` | Admin | Inquiry counts |
+| PUT | `/api/admin/inquiry/[id]/status` | Admin | Change an inquiry's status |
+| DELETE | `/api/admin/inquiry/[id]` | Admin | Delete an inquiry |
 
 ## Testimonials
 
-### 1. Submit Testimonial
-* **Endpoint**: `POST /api/testimonial`
-* **Access**: Public (requires admin approval before public listing)
+| Method | Path | Access | Purpose |
+|--------|------|--------|---------|
+| POST | `/api/testimonial` | Public | Submit a testimonial |
+| GET | `/api/testimonials` | Public (approved only); admins also see unapproved | List testimonials |
+| GET | `/api/testimonials/stats` | Admin | Testimonial counts |
+| PUT | `/api/admin/testimonial/[id]/approve` | Admin | Approve a testimonial |
+| DELETE | `/api/admin/testimonial/[id]` | Admin | Delete a testimonial |
 
-### 2. List Testimonials
-* **Endpoint**: `GET /api/testimonials?approved_only=true`
-* **Access**: Public
+## Blog
 
-### 3. Approve Testimonial
-* **Endpoint**: `PUT /api/admin/testimonial/{testimonial_id}/approve`
-* **Access**: Admin (Requires Bearer Token)
-* **Request Body**:
-  ```json
-  {
-    "approved": true
-  }
-  ```
+| Method | Path | Access | Purpose |
+|--------|------|--------|---------|
+| GET | `/api/blog/posts` | Public | Published posts |
+| GET | `/api/blog/posts/[slug]` | Public | One post |
+| GET | `/api/blog/related/[slug]` | Public | Related posts |
+| GET | `/api/blog/categories` | Public | Categories |
+| GET | `/api/admin/blog/posts/all` | Admin | All posts, including drafts |
+| POST | `/api/admin/blog/posts` | Admin | Create a post |
+| PUT | `/api/admin/blog/posts/[id]` | Admin | Update a post |
+| DELETE | `/api/admin/blog/posts/[id]` | Admin | Delete a post |
 
----
+## Games and questions
 
-## Blog Engine
+| Method | Path | Access | Purpose |
+|--------|------|--------|---------|
+| GET | `/api/games/templates` | Public | Game templates |
+| GET | `/api/games/topics` | Public | Game topics |
+| POST | `/api/games/start` | Public | Start a game session |
+| GET | `/api/games/session/[sessionId]` | Public | Session state |
+| POST | `/api/games/answer` | Public | Submit an answer |
+| POST | `/api/games/complete/[sessionId]` | Public | Finish a session |
+| GET | `/api/games/leaderboard` | Public | Leaderboard |
+| POST | `/api/games/seed-templates` | Admin | Re-seed game templates |
+| GET | `/api/questions/generate` | Public | Generate practice questions |
+| GET | `/api/questions/topics` | Public | Question topics |
 
-### 1. List Blog Posts
-* **Endpoint**: `GET /api/blog/posts`
-* **Params**: `category` (optional), `tag` (optional), `limit` (default: 50)
-* **Access**: Public
+## Admin
 
-### 2. Get Post by Slug
-* **Endpoint**: `GET /api/blog/posts/{slug}`
-* **Access**: Public (Increments view count)
+| Method | Path | Access | Purpose |
+|--------|------|--------|---------|
+| GET | `/api/admin/dashboard-stats` | Admin | Dashboard counts |
 
-### 3. Create Blog Post
-* **Endpoint**: `POST /api/admin/blog/posts`
-* **Access**: Admin (Requires Bearer Token)
+## Health
 
----
-
-## Gamification Arena
-
-### 1. List Game Templates
-* **Endpoint**: `GET /api/games/templates`
-* **Access**: Public
-
-### 2. Start Game Session
-* **Endpoint**: `POST /api/games/start`
-* **Request Body**:
-  ```json
-  {
-    "template_id": "gt1",
-    "player_name": "Shrey M."
-  }
-  ```
-* **Response**: Returns session ID, player name, time limit, and an array of safe questions (without correct answers).
-
-### 3. Submit Answer
-* **Endpoint**: `POST /api/games/answer`
-* **Params**: `session_id`, `question_id`, `answer`, `time_taken`
-* **Response**: Returns if answer is correct, correct answer, explanation, gained XP, and streak.
-
-### 4. Complete Session
-* **Endpoint**: `POST /api/games/complete/{session_id}`
-* **Response**: Updates global leaderboard and user progress profile.
-
-### 5. Get Leaderboard
-* **Endpoint**: `GET /api/games/leaderboard`
-* **Access**: Public
+| Method | Path | Access | Purpose |
+|--------|------|--------|---------|
+| GET | `/api` | Public | Health check |

@@ -9,7 +9,8 @@ export async function GET(req: NextRequest) {
     const user = getAuthenticatedUser(req);
     const isAdmin = user?.role === "admin";
 
-    const approvedOnly = approvedOnlyParam !== null ? approvedOnlyParam === "true" : !isAdmin;
+    // Only admins can see testimonials that are not approved yet.
+    const approvedOnly = !isAdmin || approvedOnlyParam === "true";
     const items = await getTestimonials(approvedOnly);
     return NextResponse.json(items);
   } catch (err: any) {

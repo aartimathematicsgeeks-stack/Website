@@ -72,5 +72,5 @@ Open [http://localhost:3000](http://localhost:3000).
 ## 4. Default Admin Credentials
 
 - **Username / Email**: `admin` or `admin@mathematicsgeek.com`
-- **Password**: `admin123` (or whatever value is set in `ADMIN_PASSWORD`)
+- **Password**: the value of `ADMIN_PASSWORD`. Locally, if it is not set, the password is `admin123`. In production there is no default: set `ADMIN_PASSWORD` and `JWT_SECRET_KEY` before the first deploy, or no admin account is created and logins are refused.
 - **Admin Dashboard**: [http://localhost:3000/admin](http://localhost:3000/admin)
