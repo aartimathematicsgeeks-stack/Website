@@ -6,7 +6,9 @@ export default function ClassGallery() {
       id: "physical",
       title: "Physical Home Tuitions",
       subtitle: "One-on-One Personalized Attention",
-      image: "/physical_class.png",
+      image: "/class-group-with-teacher.jpg",
+      imageAlt: "Aarti Ma'am with her students in a Vedic Math class",
+      imagePosition: "object-bottom",
       description: "In-person coaching sessions in a distraction-free home environment. Aarti Ma'am works side-by-side with the student to pinpoint learning blocks, explain complex derivations on paper, and teach Vedic math techniques directly.",
       features: [
         "Personalized face-to-face attention",
@@ -21,7 +23,9 @@ export default function ClassGallery() {
       id: "online",
       title: "Interactive Online Coaching",
       subtitle: "Virtual Whiteboard & Live Interaction",
-      image: "/online_class.png",
+      image: "/class-students.jpg",
+      imageAlt: "Mathematics Geek students",
+      imagePosition: "object-top",
       description: "Highly engaging live online sessions powered by digital whiteboards, screen sharing, and interactive math tools. Students can attend from anywhere while receiving real-time guidance, worksheets, and diagnostic scoring.",
       features: [
         "Live interactive whiteboards & 3D geometric visualizations",
@@ -66,8 +70,8 @@ export default function ClassGallery() {
                 <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-slate-900 border-b border-slate-200">
                   <img 
                     src={env.image} 
-                    alt={env.title}
-                    className="object-cover h-full w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                    alt={env.imageAlt}
+                    className={`object-cover ${env.imagePosition} h-full w-full transition-transform duration-500 group-hover:scale-[1.02]`}
                     loading="lazy"
                   />
                   <span className={`absolute top-4 left-4 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm z-10 border ${env.badgeColor}`}>

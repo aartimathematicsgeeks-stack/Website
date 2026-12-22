@@ -39,12 +39,22 @@ export default function About() {
               <span>Meet the Mentor</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Aarti Agarwal
-              <span className="block text-lg font-medium text-[#b45309] mt-1 glow-text-gold">
-                Mathematics Merit Score Expert
-              </span>
-            </h2>
+            <div className="flex items-center gap-5">
+              <img
+                src="/aarti-agarwal.jpg"
+                alt="Aarti Agarwal, Mathematics Merit Score Expert"
+                width={600}
+                height={600}
+                className="h-24 w-24 sm:h-32 sm:w-32 rounded-2xl object-cover shadow-lg border border-slate-200 shrink-0"
+                loading="lazy"
+              />
+              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                Aarti Agarwal
+                <span className="block text-lg font-medium text-[#b45309] mt-1 glow-text-gold">
+                  Mathematics Merit Score Expert
+                </span>
+              </h2>
+            </div>
 
             <p className="text-gray-400 text-sm md:text-base leading-relaxed">
               With over 15 years of dedicated experience, Aarti Ma&apos;am specializes in building structured learning paths that help students master mathematics. She maps individual student learning patterns to identify bottlenecks and uses tailored tricks to unlock mathematical thinking.
