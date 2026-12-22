@@ -15,20 +15,32 @@ import ContactForm from "@/components/home/ContactForm";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import ExitIntentModal from "@/components/home/ExitIntentModal";
+import JsonLd from "@/components/seo/JsonLd";
 import { SITE_METADATA, SAT_GENIUS_CONFIG } from "@/lib/constants";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: SITE_METADATA.title,
+  description: SITE_METADATA.description,
+  path: "/",
+});
 
 export default function Home() {
   const ecosystemSchema = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
+    "@id": `${SITE_METADATA.siteUrl}/#organization`,
     name: SITE_METADATA.siteName,
     url: SITE_METADATA.siteUrl,
+    logo: absoluteUrl("/logo.png"),
+    image: absoluteUrl("/og-image.png"),
     description: SITE_METADATA.description,
     email: SITE_METADATA.email,
     telephone: SITE_METADATA.phone,
     founder: {
       "@type": "Person",
       name: SITE_METADATA.teacher,
+      image: absoluteUrl("/aarti-agarwal.jpg"),
     },
     makesOffer: [
       {
@@ -57,12 +69,19 @@ export default function Home() {
     ],
   };
 
+  // Tells Google which name to show for the site in search results.
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_METADATA.siteName,
+    url: SITE_METADATA.siteUrl,
+    publisher: { "@id": `${SITE_METADATA.siteUrl}/#organization` },
+  };
+
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ecosystemSchema) }}
-      />
+      <JsonLd data={ecosystemSchema} />
+      <JsonLd data={websiteSchema} />
       <Header />
       
       <main className="flex-grow">

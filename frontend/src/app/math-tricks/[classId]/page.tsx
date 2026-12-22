@@ -1,9 +1,12 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import JsonLd from "@/components/seo/JsonLd";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import { SITE_METADATA, CLASSES } from "@/lib/constants";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { Zap, Brain, Target, ChevronRight, ArrowRight, Timer, Star, Sparkles } from "lucide-react";
 
 const TRICKS_CONTENT: Record<string, { title: string; description: string; tricks: { name: string; description: string; steps: string[]; example: string }[]; examTips: string[] }> = {
@@ -88,18 +91,12 @@ export async function generateMetadata({ params }: { params: Promise<{ classId: 
   const content = TRICKS_CONTENT[classId];
   if (!content) return { title: "Math Tricks" };
 
-  return {
-    title: `${content.title} | Speed Calculation Shortcuts | ${SITE_METADATA.siteName}`,
+  return pageMetadata({
+    title: `${content.title} | ${SITE_METADATA.siteName}`,
+    shareTitle: content.title,
     description: content.description,
-    openGraph: {
-      title: content.title,
-      description: content.description,
-      url: `${SITE_METADATA.siteUrl}/math-tricks/${classId}`,
-      siteName: SITE_METADATA.siteName,
-      type: "article",
-    },
-    alternates: { canonical: `${SITE_METADATA.siteUrl}/math-tricks/${classId}` },
-  };
+    path: `/math-tricks/${classId}`,
+  });
 }
 
 export default async function MathTricksClassPage({ params }: { params: Promise<{ classId: string }> }) {
@@ -107,20 +104,7 @@ export default async function MathTricksClassPage({ params }: { params: Promise<
   const content = TRICKS_CONTENT[classId];
   const classInfo = CLASSES.find((c) => c.id === classId);
 
-  if (!content || !classInfo) {
-    return (
-      <>
-        <Header />
-        <main className="flex-grow flex items-center justify-center min-h-[60vh]">
-          <div className="text-center">
-            <h1 className="text-3xl font-bold text-white mb-4">Class Not Found</h1>
-            <Link href="/math-tricks/class-6" className="text-cyan hover:underline">Browse Math Tricks →</Link>
-          </div>
-        </main>
-        <Footer />
-      </>
-    );
-  }
+  if (!content || !classInfo) notFound();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -138,7 +122,8 @@ export default async function MathTricksClassPage({ params }: { params: Promise<
   return (
     <>
       <Header />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbSchema([{ name: `Math Tricks for ${classInfo.name}`, path: `/math-tricks/${classId}` }])} />
 
       <main className="flex-grow">
         {/* Hero */}

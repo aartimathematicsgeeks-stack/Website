@@ -163,8 +163,8 @@ export const INITIAL_BLOG_POSTS: DbBlogPost[] = [
     meta_description: "Learn 15 powerful Vedic Math techniques for lightning-fast calculations. Comprehensive guide with examples and practice problems.",
     meta_keywords: ["vedic mathematics", "fast calculation", "mental math tricks", "vedic math techniques"],
     author: "Aarti Agarwal",
-    created_at: new Date(Date.now() - 30 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: "2026-11-22T00:00:00.000Z",
+    updated_at: "2026-11-22T00:00:00.000Z",
     content: `# Complete Guide to Vedic Mathematics: 15 Powerful Techniques for Lightning-Fast Calculations
 
 Vedic Mathematics is an ancient system of mathematics originating from the Vedas. Rediscovered between 1911 and 1918 by Swami Bharati Krishna Tirtha, this computational system relies on 16 Sutras (formulae) and 13 Sub-sutras.
@@ -240,8 +240,8 @@ At **Mathematics Geek**, students from Class 6 to 12 learn these methods step-by
     meta_description: "Proven preparation roadmap for Class 10 CBSE/ICSE Math board exams. Step-by-step study schedule and presentation tips.",
     meta_keywords: ["class 10 math", "board exam tips", "CBSE 10th math", "ICSE math tips"],
     author: "Aarti Agarwal",
-    created_at: new Date(Date.now() - 20 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: "2026-12-02T00:00:00.000Z",
+    updated_at: "2026-12-02T00:00:00.000Z",
     content: `# How to Score 95%+ in Class 10 Math Board Exams: Proven Strategy
 
 Scoring 95% or higher in Class 10 Mathematics is not reserved for prodigies. With the right strategy, consistent practice, and error analysis, any dedicated student can achieve this benchmark.
@@ -283,8 +283,8 @@ Join Mathematics Geek to get personalized one-on-one mentorship and weekly diagn
     meta_description: "How to overcome math anxiety and build confidence. Actionable advice from 15+ years of math coaching experience.",
     meta_keywords: ["math anxiety", "fear of math", "math confidence", "student exam stress"],
     author: "Aarti Agarwal",
-    created_at: new Date(Date.now() - 10 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: "2026-12-12T00:00:00.000Z",
+    updated_at: "2026-12-12T00:00:00.000Z",
     content: `# Overcoming Math Anxiety: Psychological Hacks for Confident Problem Solving
 
 Math anxiety is a very real cognitive roadblock. When students face a daunting math problem, their working memory capacity temporarily drops due to stress hormones.

@@ -98,6 +98,9 @@ export default function Footer() {
               {[
                 { name: "Play Free Math Games", href: "/games" },
                 { name: "Math Blog & Study Tips", href: "/blog" },
+                { name: "Vedic Math by Class", href: "/vedic-math/class-6" },
+                { name: "Math Tricks by Class", href: "/math-tricks/class-6" },
+                { name: "Math Topics", href: "/topics/algebra" },
                 { name: "Teacher Profile", href: "/#about" },
                 { name: "Client Testimonials", href: "/#testimonials" },
                 { name: "Sitemap", href: "/sitemap.xml" },

@@ -1,9 +1,12 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import JsonLd from "@/components/seo/JsonLd";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import { SITE_METADATA, CLASSES } from "@/lib/constants";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { BookOpen, Zap, Brain, Trophy, ChevronRight, ArrowRight, Star, Calculator, Sparkles } from "lucide-react";
 
 const VEDIC_CONTENT: Record<string, { title: string; description: string; tricks: { name: string; description: string; example: string }[]; benefits: string[] }> = {
@@ -88,18 +91,12 @@ export async function generateMetadata({ params }: { params: Promise<{ classId: 
   const content = VEDIC_CONTENT[classId];
   if (!content) return { title: "Vedic Math" };
 
-  return {
-    title: `${content.title} | Speed Math Tricks & Techniques | ${SITE_METADATA.siteName}`,
+  return pageMetadata({
+    title: `${content.title}: Speed Tricks | ${SITE_METADATA.siteName}`,
+    shareTitle: content.title,
     description: content.description,
-    openGraph: {
-      title: content.title,
-      description: content.description,
-      url: `${SITE_METADATA.siteUrl}/vedic-math/${classId}`,
-      siteName: SITE_METADATA.siteName,
-      type: "article",
-    },
-    alternates: { canonical: `${SITE_METADATA.siteUrl}/vedic-math/${classId}` },
-  };
+    path: `/vedic-math/${classId}`,
+  });
 }
 
 export default async function VedicMathClassPage({ params }: { params: Promise<{ classId: string }> }) {
@@ -107,20 +104,7 @@ export default async function VedicMathClassPage({ params }: { params: Promise<{
   const content = VEDIC_CONTENT[classId];
   const classInfo = CLASSES.find((c) => c.id === classId);
 
-  if (!content || !classInfo) {
-    return (
-      <>
-        <Header />
-        <main className="flex-grow flex items-center justify-center min-h-[60vh]">
-          <div className="text-center">
-            <h1 className="text-3xl font-bold text-white mb-4">Class Not Found</h1>
-            <Link href="/vedic-math/class-6" className="text-cyan hover:underline">Browse Vedic Math Classes →</Link>
-          </div>
-        </main>
-        <Footer />
-      </>
-    );
-  }
+  if (!content || !classInfo) notFound();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -142,7 +126,8 @@ export default async function VedicMathClassPage({ params }: { params: Promise<{
   return (
     <>
       <Header />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbSchema([{ name: `Vedic Math for ${classInfo.name}`, path: `/vedic-math/${classId}` }])} />
 
       <main className="flex-grow">
         {/* Hero */}

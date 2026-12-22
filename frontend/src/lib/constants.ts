@@ -8,7 +8,8 @@ export const SITE_METADATA = {
   whatsapp: "919639351708",
   email: "aarti0301@gmail.com",
   teacher: "Aarti Agarwal",
-  siteUrl: "https://mathematicsgeek.com",
+  // The address visitors land on: the bare domain redirects to www.
+  siteUrl: "https://www.mathematicsgeek.com",
 };
 
 export const SAT_GENIUS_CONFIG = {

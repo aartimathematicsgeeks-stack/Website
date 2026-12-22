@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import SatGeniusLandingClient from "@/components/sat/SatGeniusLandingClient";
+import JsonLd from "@/components/seo/JsonLd";
 import { SITE_METADATA, SAT_GENIUS_CONFIG } from "@/lib/constants";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
 const PAGE_URL = `${SITE_METADATA.siteUrl}${SAT_GENIUS_CONFIG.landingPath}`;
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: `SAT Genius | Digital SAT Preparation Product Overview | ${SITE_METADATA.siteName}`,
+  shareTitle: `SAT Genius — ${SAT_GENIUS_CONFIG.tagline}`,
   description:
     "Explore SAT Genius by Mathematics Geek — your personal Digital SAT preparation companion featuring structured Math and Reading & Writing practice, Mistake Detective diagnostics, and full-length score tracking.",
   keywords: [
@@ -20,32 +22,8 @@ export const metadata: Metadata = {
     "SAT mock tests",
     "SAT score tracking",
   ],
-  openGraph: {
-    title: `SAT Genius — ${SAT_GENIUS_CONFIG.tagline}`,
-    description:
-      "Meet SAT Genius by Mathematics Geek. Structured Digital SAT preparation with diagnostic error tracking, spaced retests, and 400-1600 score analytics.",
-    url: PAGE_URL,
-    siteName: SITE_METADATA.siteName,
-    type: "website",
-    images: [
-      {
-        url: `${SITE_METADATA.siteUrl}/logo.png`,
-        width: 800,
-        height: 600,
-        alt: "SAT Genius by Mathematics Geek",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `SAT Genius | ${SITE_METADATA.siteName}`,
-    description:
-      "Your Smarter Path to SAT Excellence. Explore Digital SAT prep by Mathematics Geek.",
-  },
-  alternates: {
-    canonical: PAGE_URL,
-  },
-};
+  path: SAT_GENIUS_CONFIG.landingPath,
+});
 
 export default function SatGeniusPage() {
   const productSchema = {
@@ -71,35 +49,10 @@ export default function SatGeniusPage() {
     },
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: SITE_METADATA.siteName,
-        item: SITE_METADATA.siteUrl,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "SAT Genius",
-        item: PAGE_URL,
-      },
-    ],
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <JsonLd data={productSchema} />
+      <JsonLd data={breadcrumbSchema([{ name: SAT_GENIUS_CONFIG.name, path: SAT_GENIUS_CONFIG.landingPath }])} />
       <Header />
       <main className="flex-grow">
         <SatGeniusLandingClient />

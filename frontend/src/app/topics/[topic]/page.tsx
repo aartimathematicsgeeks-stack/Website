@@ -1,9 +1,12 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import JsonLd from "@/components/seo/JsonLd";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import { SITE_METADATA, TOPICS } from "@/lib/constants";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { BookOpen, ChevronRight, ArrowRight, GraduationCap, Target, Sparkles, TrendingUp } from "lucide-react";
 
 const TOPIC_CONTENT: Record<string, { title: string; description: string; subtopics: string[]; whyImportant: string; classRelevance: string[]; keyFormulas: { formula: string; description: string }[] }> = {
@@ -122,18 +125,12 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   const content = TOPIC_CONTENT[topic];
   if (!content) return { title: "Math Topics" };
 
-  return {
+  return pageMetadata({
     title: `${content.title} Coaching | Expert Math Tutoring | ${SITE_METADATA.siteName}`,
+    shareTitle: `${content.title} — Expert Coaching by ${SITE_METADATA.teacher}`,
     description: content.description,
-    openGraph: {
-      title: `${content.title} — Expert Coaching by ${SITE_METADATA.teacher}`,
-      description: content.description,
-      url: `${SITE_METADATA.siteUrl}/topics/${topic}`,
-      siteName: SITE_METADATA.siteName,
-      type: "article",
-    },
-    alternates: { canonical: `${SITE_METADATA.siteUrl}/topics/${topic}` },
-  };
+    path: `/topics/${topic}`,
+  });
 }
 
 export default async function TopicPage({ params }: { params: Promise<{ topic: string }> }) {
@@ -141,20 +138,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
   const content = TOPIC_CONTENT[topic];
   const topicInfo = TOPICS.find((t) => t.id === topic);
 
-  if (!content || !topicInfo) {
-    return (
-      <>
-        <Header />
-        <main className="flex-grow flex items-center justify-center min-h-[60vh]">
-          <div className="text-center">
-            <h1 className="text-3xl font-bold text-white mb-4">Topic Not Found</h1>
-            <Link href="/topics/algebra" className="text-cyan hover:underline">Browse Math Topics →</Link>
-          </div>
-        </main>
-        <Footer />
-      </>
-    );
-  }
+  if (!content || !topicInfo) notFound();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -176,7 +160,8 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
   return (
     <>
       <Header />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbSchema([{ name: content.title, path: `/topics/${topic}` }])} />
 
       <main className="flex-grow">
         {/* Hero */}

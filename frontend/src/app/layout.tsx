@@ -23,31 +23,9 @@ export const metadata: Metadata = {
     "Digital SAT preparation",
   ],
   authors: [{ name: SITE_METADATA.teacher }],
-  openGraph: {
-    title: SITE_METADATA.title,
-    description: SITE_METADATA.description,
-    url: SITE_METADATA.siteUrl,
-    siteName: SITE_METADATA.siteName,
-    images: [
-      {
-        url: `${SITE_METADATA.siteUrl}/logo.png`,
-        width: 800,
-        height: 600,
-        alt: SITE_METADATA.siteName,
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_METADATA.title,
-    description: SITE_METADATA.description,
-    images: [`${SITE_METADATA.siteUrl}/logo.png`],
-  },
-  alternates: {
-    canonical: SITE_METADATA.siteUrl,
-  },
+  metadataBase: new URL(SITE_METADATA.siteUrl),
+  // Set GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Search Console.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
 export default function RootLayout({
